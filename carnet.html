@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carnet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menu langue
+
+  <div id="menu-langue">
+    <span onclick="changerLangue('fr')">FR</span>
+    <span onclick="changerLangue('pt')">PT</span>
+    <span onclick="changerLangue('en')">EN</span>
+  </div>
+ -->
+
+<!-- Menu bas -->
+
+  <nav id="menu-bas-droite">
+    <a href="bibliographie.html">Bibliographie</a>
+  </nav>
+
+  <nav id="menu-calhas">
+    <a href="index.html">Calhas</a>
+  </nav>
+
+  <div></div> <h1 id="titre">Carnet de travail</h1>
+</div>
+
+ <!-- logo en haut à gauche -->
+  <div id="logo" onclick="ouvrirRayon()">
+    <img src="Photos/rayons.png">
+  </div>
+
+  <div id="vue-rayon">
+    <span id="rayon-fermer" onclick="fermerRayon()">✕</span>
+    <svg id="rayon-svg" viewBox="0 0 1000 800">
+      <!-- centre -->
+      <text x="500" y="405" text-anchor="middle" fill="white" font-size="25">
+          <tspan x="500" dy="0">Calhas</tspan>
+          <tspan x="500" dy="30">l'espace de travail</tspan>
+      </text>
+
+      <!-- lignes et pages -->
+      <path d="M 500 350 C 500 250, 350 250, 350 250" stroke="white" stroke-width="1" opacity="0.7" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+      <a href="carnet.html"><text x="250" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Carnet de Recherche</text></a>
+
+      <path d="M 370 400 C 300 400, 250 400, 150 440" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 150 250 C 100 300, 50 350, 100 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="dessins.html"><text x="100" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Dessins</text></a>
+
+      <path d="M 500 350 C 500 250, 500 250, 500 170" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="bibliographie.html"><text x="500" y="150" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Bibliographie</text></a>
+
+      <path d="M 500 350 C 500 250, 550 250, 550 250" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 650 220 C 640 150, 620 150, 580 150" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="chronologie.html"><text x="650" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Frise chronologique</text></a>
+
+      <path d="M 550 380 C 600 350, 650 350, 700 380" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain.html"><text x="750" y="400" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Terrain</text></a>
+
+      <path d="M 750 420 C 800 450, 800 500, 800 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="experiences.html"><text x="800" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Expériences</text></a>
+
+      <path d="M 625 450 C 650 460, 700 530, 700 620" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="photo.html"><text x="700" y="650" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Gouttières</text></a>
+
+      <path d="M 500 450 C 500 500, 500 500, 500 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="architecture.html"><text x="500" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Architecture du projet</text></a>
+
+      <path d="M 750 380 C 750 350, 800 300, 870 320" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-fabrique.html"><text x="950" y="350" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La Fabrique</tspan>
+        <tspan x="900" dy="25">de Cobogós</tspan>
+        </text></a>
+
+      <path d="M 800 400 C 800 400, 850 400, 900 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-jardim.html"><text x="950" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La communauté</tspan>
+        <tspan x="900" dy="25">São Francisco</tspan>
+      </text></a>
+   
+    </svg>
+  </div>
+
+
+<!-- Chapitrage -->
+
+<div id="chapitres">
+  <div class="chapitre" data-feuille="0">Le projet Bom Jardim</div>
+  <div class="chapitre" data-feuille="5">Premières idées</div>
+  <div class="chapitre" data-feuille="13">Recherche d'articles</div>
+  <div class="chapitre" data-feuille="17">Premiers dessins</div>
+  <div class="chapitre" data-feuille="32">Étude de terrain</div>
+  <div class="chapitre" data-feuille="40">Recherche et planification</div>
+  <div class="chapitre" data-feuille="48">Expériences</div>
+  <div class="chapitre" data-feuille="51">Développement et dessins</div>
+  <div class="chapitre" data-feuille="66">Schémas</div>
+  <!-- ajoute un par thème, data-feuille = index de la feuille où ça commence -->
+</div>
+
+<!-- Carnet -->
+
+<div id="carnet">
+  <img id="carnet-fond" src="Photos/Carnet/carnet-clair-v2.webp">
+
+  <div id="carnet-pages">
+
+    <div class="feuille" id="feuille-1">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp3.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp4.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-2">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp5.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp6.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-3">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp7.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp8.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-4">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp9.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp10.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-5">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp11.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp12.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-6">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp13.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp14.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-7">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp15.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-8">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-1.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-2.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-9">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-3.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-4.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-10">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-5.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-6.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-11">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-7.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp16-8.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-12">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp17.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp18.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-13">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp19.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp20.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-14">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp21.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp22.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-15">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp23.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp24.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-16">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp25.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp26.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-17">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp27.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp28.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-18">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp29.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp30.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-19">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp31.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp32.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-20">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp33.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp34.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-21">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp35.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp36.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-22">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp37.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp38.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-23">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp39.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp40.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-24">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp41.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp42.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-25">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp43.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp44.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-26">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp45.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp46.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-27">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp47.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp48.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-28">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp49.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp50.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-29">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp51.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp52.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-30">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp53.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp54.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-31">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp55.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp56.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-32">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp57.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp58.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-33">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp59.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp60.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-34">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-1.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-2.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-35">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-3.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-4.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-36">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-5.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-6.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-37">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-7.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61-8.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-38">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp61.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp62.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-39">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp65.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp66.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-40">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp77-1.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp77-2.webp">
+      </div>
+    </div>
+    
+    <div class="feuille" id="feuille-41">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp79.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp80.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-42">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp81.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp82.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-43">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp83.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp84.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-44">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp85.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp86.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-45">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp87.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp88.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-46">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp91.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp92.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-47">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp93.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp94.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-48">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp95.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp96.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-49">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp99.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp100.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-50">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp101.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp102.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-51">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp103.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp104.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-52">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp105-1.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp105-2.webp">
+      </div>
+    </div>
+
+ <div class="feuille" id="feuille-53">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp105.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp106.webp">
+      </div>
+    </div>
+    
+     <div class="feuille" id="feuille-54">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp107.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp108.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-55">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp109.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp110.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-56">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp111.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp112.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-57">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp113.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp114.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-58">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp115.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp116.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-59">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp125.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp126.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-60">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp129.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp130.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-61">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp139.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp140.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-62">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp141.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp142.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-63">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp143.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp144.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-64">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp145.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp146.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-65">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp147.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp148.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-66">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp157.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp158.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-67">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp167.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp169.webp">
+      </div>
+    </div>
+
+    <div class="feuille" id="feuille-68">
+      <div class="recto">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp163.webp">
+      </div>
+      <div class="verso">
+        <img loading="lazy" src="
+Photos/Carnet/carnetp164.webp">
+      </div>
+    </div>
+
+    <!--<img id="carnet-spirale" src="Photos/Carnet/anneaux.png">-->
+
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

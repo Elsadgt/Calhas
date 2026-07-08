@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La structure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Menu langue 
+  <div id="menu-langue">
+    <span onclick="changerLangue('fr')">FR</span>
+    <span onclick="changerLangue('pt')">PT</span>
+    <span onclick="changerLangue('en')">EN</span>
+  </div>
+   -->
+
+
+    <!-- logo en haut à gauche -->
+  <div id="logo" onclick="ouvrirRayon()">
+    <img src="Photos/rayons.png">
+  </div>
+
+  <div id="vue-rayon">
+    <span id="rayon-fermer" onclick="fermerRayon()">✕</span>
+    <svg id="rayon-svg" viewBox="0 0 1000 800">
+      <!-- centre -->
+      <text x="500" y="405" text-anchor="middle" fill="white" font-size="25">
+          <tspan x="500" dy="0">Calhas</tspan>
+          <tspan x="500" dy="30">l'espace de travail</tspan>
+      </text>
+
+      <!-- lignes et pages -->
+      <path d="M 500 350 C 500 250, 350 250, 350 250" stroke="white" stroke-width="1" opacity="0.7" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+      <a href="carnet.html"><text x="250" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Carnet de Recherche</text></a>
+
+      <path d="M 370 400 C 300 400, 250 400, 150 440" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 150 250 C 100 300, 50 350, 100 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="dessins.html"><text x="100" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Dessins</text></a>
+
+      <path d="M 500 350 C 500 250, 500 250, 500 170" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="bibliographie.html"><text x="500" y="150" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Bibliographie</text></a>
+
+      <path d="M 500 350 C 500 250, 550 250, 550 250" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 650 220 C 640 150, 620 150, 580 150" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="chronologie.html"><text x="650" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Frise chronologique</text></a>
+
+      <path d="M 550 380 C 600 350, 650 350, 700 380" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain.html"><text x="750" y="400" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Terrain</text></a>
+
+      <path d="M 750 420 C 800 450, 800 500, 800 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="experiences.html"><text x="800" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Expériences</text></a>
+
+      <path d="M 625 450 C 650 460, 700 530, 700 620" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="photo.html"><text x="700" y="650" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Gouttières</text></a>
+
+      <path d="M 500 450 C 500 500, 500 500, 500 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="architecture.html"><text x="500" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Architecture du projet</text></a>
+
+      <path d="M 750 380 C 750 350, 800 300, 870 320" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-fabrique.html"><text x="950" y="350" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La Fabrique</tspan>
+        <tspan x="900" dy="25">de Cobogós</tspan>
+        </text></a>
+
+      <path d="M 800 400 C 800 400, 850 400, 900 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-jardim.html"><text x="950" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La communauté</tspan>
+        <tspan x="900" dy="25">São Francisco</tspan>
+      </text></a>
+   
+    </svg>
+  </div>
+
+  <!-- Frise -->
+  <div id="frise-conteneur">
+   <div id="frise">
+
+    <!-- SVG des lignes et courbes-->
+    <svg id="lignes" width="3000" height="100%">
+      <!-- point de départ -->
+      <circle cx="50" cy="370" r="5" fill="white"/>
+      
+      <!-- colonne 1 -->
+    <path d="M 50 370 C 120 370, 150 270, 280 220" stroke="white" stroke-width="1" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+    <path d="M 50 370 C 100 370, 100 370, 280 370" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M 50 370 C 120 370, 150 470, 280 510" stroke="white" stroke-width="1" fill="none"/>
+
+    <!-- colonne 2 -->
+    <path d="M 480 370 C 520 370, 550 350, 680 370" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M 470 510 C 550 510, 580 510, 680 370" stroke="white" stroke-width="1" fill="none"/>
+
+    <!-- colonne 3 -->
+     <path d="M 870 370 C 950 370, 920 350, 1080 370" stroke="white" stroke-width="1" fill="none"/>
+     <path d="M 870 370 C 950 370, 970 470, 1080 510" stroke="white" stroke-width="1" fill="none"/>
+     <path d="M 870 370 C 950 370, 970 270, 1080 220" stroke="white" stroke-width="1" fill="none"/>
+
+    <!-- colonne 4 -->
+      <path d="M 1300 510 C 1400 470, 1400 450, 1480 410" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M 1300 510 C 1400 470, 1400 550, 1480 560" stroke="white" stroke-width="1" fill="none"/>
+
+    <!-- colonne 5 -->
+     <path d="M 1660 410 C 1750 470, 1750 470, 1900 470" stroke="white" stroke-width="1" fill="none"/>
+     <path d="M 1700 550 C 1750 470, 1750 470, 1900 470" stroke="white" stroke-width="1" fill="none"/>
+    <circle cx="1900" cy="470" r="5" fill="white"/>
+
+    <!-- colonne 6 -->
+     <path d="M 1900 470 C 1950 470, 1950 470, 2130 470" stroke="white" stroke-width="1" fill="none"/>
+     <path d="M 1900 470 C 2000 470, 2000 370, 2130 320" stroke="white" stroke-width="1" fill="none"/>
+     <path d="M 1900 470 C 2000 470, 2000 570, 2130 610" stroke="white" stroke-width="1" fill="none"/>
+
+     <!-- Pointillés -->
+    <path d="M 540 220 C 700 210, 700 200, 1080 220" stroke="white" stroke-width="1" fill="none"
+    stroke="white" 
+      stroke-width="1" 
+      fill="none"
+      stroke-dasharray="5 10" />
+
+     <!-- colonne 7 -->
+      <path d="M 540 220 C 580 190, 600 210, 680 120" stroke="white" stroke-width="1" fill="none"/>
+    
+
+    </svg>
+    
+    <!-- Noeuds (titres + image) -->
+
+    <div class="noeud" id="noeud-1" data-images='["Photos/architecture-projet/retenue-plastique/carnetp135.png"]'>
+      <span>Bac de retenue d'eau<br>en plastique de récupération</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/retenue-plastique/carnetp135.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-2" data-images='["Photos/architecture-projet/gouttière-détournée/carnetp131.png","Photos/architecture-projet/gouttière-détournée/carnetp133.png"]'>
+      <span>Gouttière détournée,<br>jeu de modules</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/gouttière-détournée/carnetp131.png">
+      </div>
+    </div>
+
+     <div class="noeud" id="noeud-3" data-images='[""]'>
+      <span>Cobogó Gargouille</span>
+      <div class="apercu">
+        <img src="">
+      </div>
+    </div>
+    
+    <div class="noeud" id="noeud-4" data-images='["Photos/architecture-projet/cobogo-végé/carnetp29.png", "Photos/architecture-projet/cobogo-végé/carnetp137.png"]'>
+      <span>Gouttière<br>Cobogó Végétalisé</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/cobogo-végé/carnetp29.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-5" data-images='["Photos/architecture-projet/réutilisation-cobo/carnetp107.png", "Photos/architecture-projet/réutilisation-cobo/carnetp109.png"]'>
+      <span>Utilisation<br>de Cobogós existants</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/réutilisation-cobo/carnetp109.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-6" data-images='["Photos/architecture-projet/cobogo-béton/carnetp55.png", "Photos/architecture-projet/cobogo-béton/carnetp57.png"]'>
+      <span>Moule<br>de Cobogós en béton</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/cobogo-béton/carnetp57.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-7" data-images='["Photos/architecture-projet/cobogo-céram/carnetp31.png", "Photos/architecture-projet/cobogo-céram/carnetp33.png", "Photos/architecture-projet/cobogo-céram/carnetp35.png"]'>
+      <span>Gouttière Cobogó<br>en céramique extrudée</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/cobogo-céram/carnetp31.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-8" data-images='["Photos/architecture-projet/étude-porosité/carnetp101.png", "Photos/architecture-projet/étude-porosité/carnetp102.png", "Photos/architecture-projet/étude-porosité/carnetp103.png", "Photos/architecture-projet/étude-porosité/carnetp104.png"]'>
+      <span>Étude de porosité</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/étude-porosité/carnetp101.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-9" data-images='["Photos/architecture-projet/fabrique-tava/carnetp113.png", "Photos/architecture-projet/fabrique-tava/carnetp114.png"]'>
+      <span>Étude de l'extrusion<br>Visite de la fabrique Tavares</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/fabrique-tava/carnetp114.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-10" data-images='["Photos/architecture-projet/mono-cobogo/carnetp49.png", "Photos/architecture-projet/mono-cobogo/carnetp51.png", "Photos/architecture-projet/mono-cobogo/carnetp53.png", "Photos/architecture-projet/mono-cobogo/carnetp97.png", "Photos/architecture-projet/mono-cobogo/carnetp111.png", "Photos/architecture-projet/mono-cobogo/carnetp141.png"]'>
+      <span>Mono-Cobogó</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/mono-cobogo/carnetp49.png">
+      </div>
+    </div>
+
+     <div class="noeud" id="noeud-11" data-images='["Photos/architecture-projet/bi-cobogo/carnetp45.png", "Photos/architecture-projet/bi-cobogo/carnetp139.png", "Photos/architecture-projet/bi-cobogo/carnetp145.png"]'>
+      <span>Bi-Cobogó</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/bi-cobogo/carnetp45.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-12" data-images='["Photos/architecture-projet/récit-hydrique/carnetp105.png", "Photos/architecture-projet/récit-hydrique/carnetp129.png", "Photos/architecture-projet/récit-hydrique/carnetp143.png"]'>
+      <span>Le Récit Hydrique</span>
+      <div class="apercu">
+        <img src="Photos/architecture-projet/récit-hydrique/carnetp143.png">
+      </div>
+    </div>
+
+    <div class="noeud" id="noeud-13" data-images='[""]'>
+      <span>Visite de la communauté<br>de Bon Jardim</span>
+      <div class="apercu">
+        <img src="">
+      </div>
+    </div>
+    
+   </div>
+  </div>
+
+  <!-- Lightbox -->
+
+<div id="lightbox">
+  <div id="lightbox-cadre">
+    <span id="lightbox-fermer">✕</span>
+    <span id="lightbox-prev">←</span>
+    <img id="lightbox-img" src="">
+    <span id="lightbox-next">→</span>
+    <span id="lightbox-compteur"></span>
+  </div>
+</div>
+
+  <!-- Menu bas -->
+  <nav id="menu-bas-droite">
+    <a href="bibliographie.html">Bibliographie</a>
+  </nav>
+
+  <nav id="menu-calhas">
+    <a href="index.html">Calhas</a>
+  </nav>
+
+  <div></div> <h1 id="titre">Architecture du projet</h1>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

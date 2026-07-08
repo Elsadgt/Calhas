@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carnet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menu langue 
+
+  <div id="menu-langue">
+    <span onclick="changerLangue('fr')">FR</span>
+    <span onclick="changerLangue('pt')">PT</span>
+    <span onclick="changerLangue('en')">EN</span>
+  </div>
+ -->
+
+<!-- Menu bas -->
+
+  <nav id="menu-bas-gauche">
+    <a href="architecture.html">Architecture du Projet</a>
+  </nav>
+
+  <nav id="menu-calhas">
+    <a href="index.html">Calhas</a>
+  </nav>
+
+  <div></div> <h1 id="menu-bibliographie">Bibliographie</h1>
+
+   <!-- logo en haut à gauche -->
+  <div id="logo" onclick="ouvrirRayon()">
+    <img src="Photos/rayons.png">
+  </div>
+
+  <div id="vue-rayon">
+    <span id="rayon-fermer" onclick="fermerRayon()">✕</span>
+    <svg id="rayon-svg" viewBox="0 0 1000 800">
+      <!-- centre -->
+      <text x="500" y="405" text-anchor="middle" fill="white" font-size="25">
+          <tspan x="500" dy="0">Calhas</tspan>
+          <tspan x="500" dy="30">l'espace de travail</tspan>
+      </text>
+
+      <!-- lignes et pages -->
+      <path d="M 500 350 C 500 250, 350 250, 350 250" stroke="white" stroke-width="1" opacity="0.7" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+      <a href="carnet.html"><text x="250" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Carnet de Recherche</text></a>
+
+      <path d="M 370 400 C 300 400, 250 400, 150 440" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 150 250 C 100 300, 50 350, 100 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="dessins.html"><text x="100" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Dessins</text></a>
+
+      <path d="M 500 350 C 500 250, 500 250, 500 170" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="bibliographie.html"><text x="500" y="150" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Bibliographie</text></a>
+
+      <path d="M 500 350 C 500 250, 550 250, 550 250" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 650 220 C 640 150, 620 150, 580 150" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="chronologie.html"><text x="650" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Frise chronologique</text></a>
+
+      <path d="M 550 380 C 600 350, 650 350, 700 380" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain.html"><text x="750" y="400" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Terrain</text></a>
+
+      <path d="M 750 420 C 800 450, 800 500, 800 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="experiences.html"><text x="800" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Expériences</text></a>
+
+      <path d="M 625 450 C 650 460, 700 530, 700 620" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="photo.html"><text x="700" y="650" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Gouttières</text></a>
+
+      <path d="M 500 450 C 500 500, 500 500, 500 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="architecture.html"><text x="500" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Architecture du projet</text></a>
+
+      <path d="M 750 380 C 750 350, 800 300, 870 320" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-fabrique.html"><text x="950" y="350" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La Fabrique</tspan>
+        <tspan x="900" dy="25">de Cobogós</tspan>
+        </text></a>
+
+      <path d="M 800 400 C 800 400, 850 400, 900 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-jardim.html"><text x="950" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La communauté</tspan>
+        <tspan x="900" dy="25">São Francisco</tspan>
+      </text></a>
+   
+    </svg>
+  </div>
+<!-- Accordéon -->
+
+<!-- <div id="bibliographie">
+
+    <div id="tri-menu">
+    <label for="tri-select">Trier par :</label>
+    <select id="tri-select">
+      <option value="theme">Thème</option>
+      <option value="type">Type</option>
+      <option value="pays">Pays</option>
+      <option value="date">Date</option>
+      <option value="titre">Titre</option>
+      <option value="auteur">Auteur</option>
+      <option value="Lien">Lien</option>
+    </select>
+  </div>
+
+ <div id="table-scroll">
+  <table id="table-biblio">
+    <thead>
+      <tr>
+        <th>Thème</th>
+          <th>Type</th>
+          <th>Pays</th>
+          <th>Date</th>
+          <th>Titre</th>
+          <th>Auteur</th>
+          <th>Lien</th>
+      </tr>
+    </thead>
+    <tbody id="table-biblio-corps">
+      généré par JS 
+    </tbody>
+  </table>
+  </div>
+</div>-->
+
+<div id="biblio-pile">
+  <div id="biblio-groupe">
+    
+    <div class="biblio-feuille" id="biblio-5" data-zindex="1" data-theme="Histoire">
+    <img src="Photos/Biblio/carnetp16.png">
+    <div class="biblio-texte">
+    <h2>Frise Chronologique</h2>
+    <h3>La création de la ville de Fortaleza</h3>
+    <p>ACCIOLY, Vera M. <em>Planejamento, planos diretores e expansão urbana : Fortaleza 1960-1992</em>. Programa de Pós-Graduação em Arquitetura e Urbanismo, Universidade Federal da Bahia, Salvador, 2008.</p>
+    <p>BRITO, J. S., AQUINO, M. D. et SALES, J. W. F. <em>Novo plano diretor de Fortaleza e a drenagem sustentável</em>. In : SIMPÓSIO BRASILEIRO DE RECURSOS HÍDRICOS, 18., 2009, Campo Grande. Anais [...]. Campo Grande : Centro de Convenções Rubens Gil de Camilo, 2009, p. 1-15.</p>
+    <p>FORTALEZA. Prefeitura Municipal de Fortaleza. <em>Fortaleza : evolução urbana (1603-1979)</em>. Fortaleza : Coordenadoria de Desenvolvimento Urbano de Fortaleza (CODEF), Administração Luiz Nogueira Marques, 1979.</p>
+    <p>FRACALOSSI, Igor. <em>Breve história do planejamento urbano de Fortaleza, de 1603 a 2007</em>. Fortaleza : 2007. <br> DOI : 10.13140/RG.2.2.36581.91364.</p>
+    <p>MACHADO, Eduardo Gomes. <em>Planejamento urbano, democracia e participação popular : o caso da revisão do Plano Diretor de Fortaleza (2003-2008)</em>. Universidade Federal do Ceará, Departamento de Ciências Sociais, Programa de Pós-Graduação em Sociologia, Fortaleza, 2010.</p>
+    <p>MATOS, Fábio de Oliveira. <em>A cidade de papel : cartografia e fotografia na formação do espaço litorâneo de Fortaleza-Ceará</em>. Universidade Estadual do Ceará, Centro de Ciências e Tecnologia, Fortaleza, 2009.</p>
+    <h3>Le développement du drainage urbain au Brésil</h3>
+    <p>CARDIM, Ricardo. <em>Paisagismo sustentável para o Brasil : integrando natureza e humanidade no século XXI</em>. São Paulo : Editora Olhares, 2022.</p>
+    <p>CHAVES, M.T., DELMIRO ROCHA, M.J., APPLEYARD, M.G.C., CARVALHO, T.F., BARROS JÚNIOR, J.C.A. et MOURA, N.C.B. et LIMA NETO, I.E.. <em>Drenagem urbana em Fortaleza : transformações hidrológicas, vulnerabilidades socioambientais e soluções baseadas na natureza para adaptação climática</em>. En attente de publication.</p>
+    <p>MENDES, Alesi Teixeira. <em>Precisamos desenterrar a drenagem urbana no Brasil</em>. Boletim Regional, Urbano e Ambiental, Brasília, n. 29, p. 161-164, jan./jun. 2023. <br>DOI : http://dx.doi.org/10.38116/brua29opin</p>
+    <p>SOUSA, T.M., MIRANDA, L.V., MELO NETO, O.M., LOPES, A.M.S., DINIZ, M.I.L. et SILVA, I.M.. <em>Um panorama sobre os sistemas de drenagem urbana e sua gestão no Brasil</em>. In : I SEVEN INTERNATIONAL ENGINEERING CONGRESS, 8-9 abr. 2024. Anais SEV7N. [S.l.] : Seven Publicações, 2024.</p>
+    <h3>L'histoire du Cobogó</h3>
+    <p>Voir la page "Cobogó et architecture climatique."</p>
+    </div>
+  </div>
+
+  <div class="biblio-feuille" id="biblio-4" data-zindex="2" data-theme="Cobogo">
+    <img src="Photos/Biblio/carnetp16.png">
+    <div class="biblio-texte">
+    <h2>Cobogó et architecture climatique</h2>
+    <h3>Articles</h3>
+    <p>CASTRO, Nayana, PASSOS, Aderson, RAVIOLO, Bruno, CORDEIRO, Karoline et CARDOSO, Daniel. <em>Desafios e potencialidades de adequação de elementos de controle solar parametrizados a um contexto construtivo de baixa tecnologia</em>. ENCONTRO NACIONAL DE TECNOLOGIA DO AMBIENTE CONSTRUÍDO, 17., 2018. Anais [...]. Porto Alegre : ANTAC, 2018, p. 3021-3029. <br>DOI : 10.46421/entac.v17i1.1720.</p>
+    <p>LOSCH, Edward D. <em>Frank Lloyd Wright's textile block: the essential qualities, challenges and alternative methods</em>. Los Angeles : University of Southern California, 2016.</p>
+    <p>RAMOS, Silvia Regina. <em>Cobogó: mil maneiras de montar, só um jeito de falar</em>. Curitiba : Universidade Tecnológica Federal do Paraná, 2015, 114 f.</p>
+    <p>RAVIOLO, Bruno, LEITE, Renan Cid et FONTENELLE, Thais. <em>A influência de tipos de guarda-corpos na ventilação de edifícios multifamiliares verticais.</em>. ENCONTRO NACIONAL DE TECNOLOGIA DO AMBIENTE CONSTRUÍDO, 17., 2018. Anais [...]. Porto Alegre : ANTAC, 2018, p. 1079-1088. <br>DOI : 10.46421/entac.v17i1.1449.</p>
+    <p>RAVIOLO, Bruno, LEITE, Renan Cid, CARDOSO, Daniel, PASSOS, José Aderson, CATUNDA, Natasha, CORDEIRO, Karoline et CASTRO, Nayana Helena. <em>Simulação da resistência imposta ao fluxo por cobogós enquanto domínios porosos</em>. ENCONTRO NACIONAL DE TECNOLOGIA DO AMBIENTE CONSTRUÍDO, 17., 2018. Anais [...]. Porto Alegre : ANTAC, 2018, p. 1055-1062. <br>DOI : 10.46421/entac.v17i1.1446.</p>
+    <p>SANTOS, Vanessa Bernardes de Oliveira. <em>Cobogó Brise</em>. Rio de Janeiro : Universidade Federal do Rio de Janeiro, 2018.</p>
+    <h3>Livres</h3>
+    <p>GAILLARD, Clément. <em>Habiter un climat</em>. Éditions Terre Urbaine, 2026.</p>
+    <h3>Sites</h3>
+    <p>DELAQUA, Victor. <em>Cobogós: breve história e usos</em>. Arch Daily, 2015. <br>Disponible sur : https://www.archdaily.com.br/br/768101/cobogo</p>
+    <p>G1 PERNAMBUCO. <em>Livro registra história do cobogó, ícone da arquitetura pernambucana</em>. G1, 2013. <br>Disponible sur : https://g1.globo.com/pernambuco/noticia/2013/09/livro-registra-historia-do-cobogo-icone-da-arquitetura-pernambucana.html</p>
+    <p>VIEIRA, Antenor, BORBA, Cristiano et RODRIGUES, Josivan. <em>Cobogó de Pernambuco</em>. Recife, 2012. <br>Disponible sur : https://web.archive.org/web/20160914164419/http://cobogodepernambuco.com/wp-content/uploads/2013/07/Pesquisa-Cobogo-de-Pernambuco.pdf</p>
+  </div>
+  </div>
+  <div class="biblio-feuille" id="biblio-3" data-zindex="3" data-theme="SBN">
+    <img src="Photos/Biblio/carnetp16.png">
+    <div class="biblio-texte">
+    <h2>SBN dans les zones urbaines informelles</h2>
+    <h3>Articles</h3>
+    <p>AZEVEDO, Larissa Thainá Schmitt, et al. <em>Manejo de águas pluviais em áreas informais no Brasil: olhares críticos sobre as águas urbanas.</em>. 2021.</p>
+    <p>COSTA, B. M. da et SAKURAI, T. <em>A participação comunitária em projetos de soluções baseadas na natureza na cidade de São Paulo: estudo das hortas urbanas, Horta da Dona Sebastiana, Agrofavela-Refazenda e Horta Popular Criando Esperança</em>. Revista Labverde, São Paulo, 2021, vol. 11, n° 1, p. 171-195.</p>
+    <p>CAMPOS, Chris Anelise Costa, CUSTÓDIO, Robson Bezerra, LEITE, Maria Emília da Rocha Ferreira et COSTA FILHO, Amando Candeira. <em>Soluções baseadas na natureza como estratégia de adaptação climática em assentamentos informais</em>. Revista Interagir, Fortaleza, 2026, vol. 24, n° 130, p. 199-201.</p>
+    <p>DIEP, Loan, DODMAN, David et PARIKH, Priti. <em>Green infrastructure in informal settlements through a multiple level perspective</em>. Water Alternatives, 2019, vol. 12, n° 2, p. 554-570.</p>
+    <p>FONSECA, M. T. et al. <em>Impact assessment and rehabilitation of an informal settlement using sustainable urban drainage systems as a nature-based solution in Brazil</em>. Environmental Development.</p>
+    <p>KIBII, C. et al. <em>Nature-based solutions for climate change adaptation and resilience in urban informal settlements: insights from Kibera, Kenya and Villa 20, Argentina</em>. Nature-Based Solutions, janv. 2025.</p>
+    <p>OLIVEIRA, Anderson Gomes de, CORREIA, Raique Lucas de Jesus, SOUZA FILHO, Roberto Pereira de, et al. <em>Soluções baseadas na natureza (SbN) para cidades mais resilientes e menos desiguais: um estudo exploratório sobre o potencial das SbN em áreas urbanas vulnerabilizadas/em>. RDE-Revista de Desenvolvimento Econômico, 2024, vol. 1, n° 1.</p>
+  </div>
+  </div>
+  <div class="biblio-feuille" id="biblio-2" data-zindex="4" data-theme="sbn">
+    <img src="Photos/Biblio/carnetp16.png">
+    <div class="biblio-texte">
+    <h2>Solutions fondées sur la Nature SBN</h2>
+    <h3>Articles</h3>
+    <p>BECKER, Newton, PELLEGRINO, Paulo et MARTINS, José. <em>Transição em infraestruturas urbanas de controle pluvial: uma estratégia paisagística de adaptação às mudanças climáticas</em>. Paisagem e Ambiente, 2014, n° 34, p. 107-128.</p>
+    <p>CHRISTOFIDIS, Demetrios, ASSUMPÇÃO, Rafaela dos Santos Facchetti Vinhaes et KLIGERMAN, Débora Cynamon. <em>A evolução histórica da drenagem urbana: da drenagem tradicional à sintonia com a natureza</em>. Saúde em Debate, 2020, vol. 43, p. 94-108.</p>
+    <p>DOS SANTOS, Marcone Lopes. <em>Impactos na drenagem urbana realizada por projetos idealizados do tipo higienista: uma abordagem de causas e efeitos</em>. 2025.</p>
+    <p>MARQUES, Taícia Helena Negrin, RIZZI, Daniela, FERRAZ, Victor, et al. <em>Soluções baseadas na natureza: conceituação, aplicabilidade e complexidade no contexto latino-americano, casos do Brasil e Peru</em>. Revista Labverde, 2021, vol. 11, n° 1, p. 12-49.</p>
+    <p>SILVEIRA, G. B., RODRIGUES, L. H. R. et DORNELLES, F. <em>Uso de soluções baseadas na natureza (SbN) pela gestão pública brasileira no manejo de águas pluviais urbanas</em>. Urbe. Revista Brasileira de Gestão Urbana, 2025, vol. 17, e20240012.</p>
+    <p>PEREIRA, M. C. S., GOBATTI, L., SOARES, M. C., LEITE, B. C. C. et MARTINS, J. R. S. <em>Soluciones basadas en la naturaleza: marco del uso de celdas de biorretención en la ciudad de São Paulo</em>. Revista LABVERDE, 2021, vol. 11, n° 1, p. 95-120. <br>DOI : https://doi.org/10.11606/issn.2179-2275.labverde.2021.189292</p>
+    <p>OZMENT, S., GONZALEZ, M., SCHUMACHER, A., et al. <em>Nature-based solutions in Latin America and the Caribbean: regional status and priorities for growth</em>. Washington, DC : Inter-American Development Bank and World Resources Institute, 2021.</p>
+    <p>WATKINS, Graham George, ZUNIGA, Mariana C. Silva, RYCERZ, Amanda, et al. <em>Nature-based solutions: scaling private sector uptake for climate resilient infrastructure in Latin America and the Caribbean</em>. 2019.</p>
+  </div>
+  </div>
+  <div class="biblio-feuille" id="biblio-1" data-zindex="5" data-theme="Eau">
+    <img src="Photos/Biblio/carnetp16.png">
+    <div class="biblio-texte">
+    <h2>L'Eau et la Ville</h2>
+     <h3>Articles</h3>
+    <p>AHERN, Jack F., PELLEGRINO, Paulo et BECKER, Newton. <em>Performance, appearance, economy, and working method</em>. Amherst : Universidade de Massachusetts, 2014.</p>
+    <p>BAPTISTA, Márcio Benedito et CARDOSO, Adriana Sales. <em>Rios e cidades: uma longa e sinuosa história</em>. Revista da Universidade Federal de Minas Gerais, 2013, vol. 20, n° 2, p. 124-153.</p>
+    <p>BELLANI, Ludovica, COELHO, Lineker Max Goulart, SCHULTZ, Ole et BOANO, Fulvio. <em>Green gutter as a nature-based solution for a mitigation and adaptation strategy in urban environments</em>. Integrated Environmental Assessment and Management, 2025, vjaf122. <br>DOI : https://doi.org/10.1093/inteam/vjaf122</p>
+    <p>KIRIBOU, Razak, DJENE, Sintayehu, BEDADI, Bobe, et al. <em>Urban climate resilience in Africa: a review of nature-based solution in African cities' adaptation plans</em>. Discover Sustainability, 2024, vol. 5, n° 1, p. 94.</p>
+    <p>OLIVER, Emmie et MARSTERS, Lizzie. <em>Nature-based solutions in Sub-Saharan Africa for climate and water resilience</em>. Technical Note. Washington, DC : World Resources Institute, 2022.</p>
+    <p>TUCCI, Carlos E. M. <em>Gestão de águas pluviais urbanas</em>. Programa de Modernização do Setor Saneamento, Secretaria Nacional de Saneamento Ambiental, Ministério das Cidades, 2005</p>
+    <p>YU, Kongjian, GIES, Erica et WOOD, Warren W. <em>To solve climate change, we need to restore our Sponge Planet</em>. Nature Water, 2025, vol. 3, n° 1, p. 4-6.</p>
+    <h3>Livres</h3>
+    <p>WATSON, Donald et ADAMS, Michele. <em>Design for flooding: architecture, landscape, and urban design for resilience to climate change</em>.  Édition illustrée. Hoboken : John Wiley & Sons, 2010.</p>
+    <p>MATHUR, Anuradha et DA CUNHA, Dilip. <em>Design in the terrain of water</em>. États-Unis : Applied Research + Design Publishing, 2014.</p>
+    <p>ECHOLS, Stuart et PENNYPACKER, Eliza. <em>Artful rainwater design: creative ways to manage stormwater</em>. Washington, DC : Island Press, 2015.</p>
+    <p>ETH ZURICH. <em>Strategies for cooling Singapore: a catalogue of 80+ measures to mitigate urban heat island and improve outdoor thermal comfort</em>. ETH Library, 2017.</p>
+  </div>
+  </div>
+
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+
+<body>
+</html>
+

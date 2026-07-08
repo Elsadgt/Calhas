@@ -1,0 +1,1459 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+   
+  *, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+ 
+  html {
+  scroll-behavior: smooth;
+  }
+ 
+  body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  min-height: 100vh;
+  }
+
+  #scene {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* pleine hauteur de l'écran */
+  }
+
+/* =============================================
+   FONTS
+   ============================================= */
+  
+@font-face {
+  font-family: 'Avara';
+  src: url('Typos/Avara-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Avara-black';
+  src: url('Typos/Avara-Black.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Avara-italic';
+  src: url('Typos/Avara-BoldItalic.woff2') format('woff2');
+  font-weight: italic;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('Typos/Jost-400-Book.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Jost-italic';
+  src: url('Typos/Jost-400-BookItalic.woff2') format('woff2');
+  font-weight: italic;
+  font-style: normal;
+}
+
+/* =============================================
+   ÉLÉMENTS COMMUNS À TOUTES LES PAGES
+   (menu langue, menu bas, etc.)
+   ============================================= */
+
+/* MENU LANGUE 
+
+#menu-langue {
+  position: fixed;
+  top: 20px;
+  right: 50px;
+  z-index: 9998;
+  display: flex;
+  gap: 12px;
+}
+
+#menu-langue span {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+#menu-langue span:hover {
+  opacity: 1;
+}
+
+#menu-langue span.actif {
+  opacity: 1;
+}*/
+
+/* MENU BAS */
+
+#menu-bas-gauche {
+  position: fixed;
+  bottom: 30px;
+  left: 50px;
+  z-index: 9998;
+  display: flex;
+  gap: 50px;
+}
+
+#menu-bas-gauche a {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+#menu-bas-gauche a:hover {
+  opacity: 1;
+}
+
+#menu-bas-droite {
+  position: fixed;
+  bottom: 30px;
+  right: 50px;
+  z-index: 9998;
+  display: flex;
+  gap: 50px;
+}
+
+#menu-bas-droite a {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+#menu-bas-droite a:hover {
+  opacity: 1;
+}
+
+/* MENU HAUT */
+
+#menu-calhas {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9998;
+  display: flex;
+}
+
+#menu-calhas a {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+#menu-calhas a:hover {
+  opacity: 1;
+}
+/* =============================================
+   PAGE ACCUEIL (index.html)
+   ============================================= */
+
+   /* =============================================
+   PAGE D'ARRIVÉE
+   ============================================= */
+
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: background-color 2s ease;
+}
+
+#intro-fond {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  transition: opacity 2s ease;
+  pointer-events: none
+}
+
+#intro-titre {
+  position: relative; /* ← pour être au dessus du fond */
+  z-index: 1;
+  font-size: clamp(2rem, 8vw, 6rem);
+  color: #ffffff;
+  text-align: center;
+  transition: opacity 2s ease;
+}
+
+/* =============================================
+   RAYONS
+   ============================================= */
+
+   #logo {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 9998;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+#logo img {
+  width: 35px; /* ← ajuste selon ton logo */
+  height: auto;
+}
+
+#logo:hover { opacity: 1; }
+
+#vue-rayon {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 9997;
+  align-items: center;
+  justify-content: center;
+}
+
+#vue-rayon.ouvert {
+  display: flex;
+}
+
+#rayon-fermer {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+#rayon-fermer:hover { opacity: 1; }
+
+#rayon-svg {
+  width: 900px;
+  height: 800px;
+}
+
+.rayon-lien {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.rayon-lien:hover { opacity: 1; }
+
+#message-rayons {
+  position: fixed;
+  color: white;
+  font-family: 'Avara-italic', sans-serif;
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#message-rayons.visible {
+  opacity: 1;
+}
+
+/* =============================================
+   PAGE ACCUEIL (index.html)
+   ============================================= */
+
+#img-carnet-recherche {
+  width: 470px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-photo {
+  width: 370px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-chrono {
+  width: 330px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-terrain {
+  width: 390px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-terrain-BJ {
+  width: 320px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-terrain-fabrique {
+  width: 300px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#img-dessin {
+  width: 270px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+#img-expes {
+  width: 240px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#scene img:hover {
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
+#scene img.dragging {
+  cursor: grabbing;
+  transition: none !important; /* ← désactive la transition pendant le drag pour que ce soit fluide */
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
+#scene img {
+  cursor: grab;
+  position: absolute;
+  transition: transform 0.2s ease;
+  /*transform: translate(-50%, -50%);*/
+  filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.5)); /* ← ombre */
+  /* 0px → décalage horizontal ; 4px → décalage vertical ; 8px → flou ; 0.5 → intensité (entre 0 et 1) */
+}
+
+#message-deplacement {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-family: 'Avara-italic', sans-serif;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#message-deplacement.visible {
+  opacity: 1;
+}
+
+/* =============================================
+   PAGE ARCHITECTURE (architecture.html)
+   ============================================= */
+
+/* FRISE */
+#frise {
+  position: relative;
+   width: 3000px; /* ← largeur totale de ta frise, à ajuster */
+  height: 100vh;
+  overflow: visible;
+}
+
+/* conteneur qui permet le défilement horizontal */
+#frise-conteneur {
+  width: 100%;
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.noeud {
+  position: absolute; /* ← chaque élément placé librement */
+  cursor: pointer;
+}
+
+.noeud span {
+  white-space: normal;
+  font-family: 'Avara', sans-serif;
+  color: #ffffff;
+  font-size: 1rem;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.noeud:hover span {
+  opacity: 1;
+}
+
+#noeud-1 { top: 200px; left: 300px; }
+#noeud-2 { top: 350px; left: 300px; }
+#noeud-3 { top: 500px; left: 300px; }
+#noeud-4 { top: 350px; left: 700px; }
+#noeud-5 { top: 200px; left: 1100px; }
+#noeud-6 { top: 350px; left: 1100px; }
+#noeud-7 { top: 500px; left: 1100px; }
+#noeud-8 { top: 400px; left: 1500px; }
+#noeud-9 { top: 550px; left: 1500px; }
+#noeud-10 { top: 310px; left: 2150px; }
+#noeud-11 { top: 460px; left: 2150px; }
+#noeud-12 { top: 610px; left: 2150px; }
+#noeud-13 { top: 100px; left: 700px; }
+
+#lignes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* ← les lignes ne bloquent pas les clics */
+}
+
+/* APERÇU AU SURVOL */
+.apercu {
+  display: none;
+  position: absolute;
+  bottom: -350px;
+  left: 120%;
+  transform: translateY(-50%);
+  width: 250px;
+  opacity: 0.8;
+}
+
+.apercu img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.noeud:hover .apercu {
+  display: block;
+}
+
+/* LIGHTBOX */
+#lightbox {
+  display: none;
+  position: fixed;
+  top: 0%;
+  left: 25%;
+  width: 50%;
+  height: 100%;
+  background: transparent;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox.ouvert {
+  display: flex;
+}
+
+#lightbox-cadre {
+  position: relative;
+  max-width: 50vw;
+  max-height: 70vh;
+  display: flex;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 20px;
+}
+
+#lightbox-prev, #lightbox-next {
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+#lightbox-prev:hover, #lightbox-next:hover {
+  opacity: 1;
+}
+
+#lightbox-compteur {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+#lightbox-img {
+  max-width: 50vw;   /* ← largeur max : 50% de l'écran */
+  max-height: 70vh;  /* ← hauteur max : 70% de l'écran */
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0px;
+  display: block;
+}
+
+#lightbox-fermer {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+#lightbox-fermer:hover {
+  opacity: 1;
+}
+
+#titre {
+  position: fixed;
+  bottom : 30px ;
+  left : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#titre a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* =============================================
+   PAGE BIBLIOGRAPHIE
+   ============================================= */
+
+#bibliographie {
+  max-width: 1100px;
+  margin: 100px auto;
+  padding: 0 50px;
+}
+
+#table-biblio {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+  border: 1px solid rgba(255, 255, 255, 0.2); /* ← bordure autour du tableau */
+}
+
+#table-biblio th, #table-biblio td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 25px;
+  text-align: left;
+  color: #ffffff;
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+#table-biblio th {
+  font-family: 'Avara', sans-serif;
+  font-weight: normal;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+#table-biblio td {
+  font-family: 'Fivo', sans-serif; /* ← remplace par le nom de ta typo */
+  opacity: 1;
+}
+
+#table-biblio th:hover {
+  opacity: 1;
+}
+
+#table-biblio th.actif {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+#table-biblio td {
+  opacity: 0.8;
+}
+
+#table-scroll {
+  width: 100%;
+  overflow-x: auto; /* ← active le défilement horizontal */
+}
+
+#table-biblio {
+  width: 100%;
+  min-width: 1400px; /* ← largeur minimale, ajuste selon ton nombre de colonnes */
+  border-collapse: collapse;
+}
+
+#tri-menu {
+  margin-bottom: 20px;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+#tri-menu label {
+  margin-right: 10px;
+  opacity: 0.7;
+}
+
+#tri-select {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#tri-select:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+#menu-bibliographie {
+  position: fixed;
+  bottom : 30px ;
+  right : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#menu-bibliographie a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* =============================================
+   PAGE BIBLIOGRAPHIE 2
+   ============================================= */
+
+#biblio-pile {
+  position: relative;
+  width: 100%;
+  height: 240vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#biblio-groupe {
+  position: relative;
+  width: 800px;
+  height: 1100px; /* ← ajuste selon la hauteur de tes scans */
+}
+
+.biblio-feuille {
+  position: absolute;
+  width: 800px;
+  cursor: pointer;
+  transition: transform 0.4s ease, z-index 0s;
+  filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+.biblio-texte {
+  position: absolute;
+  top: 50px;   /* ← ajuste selon où tu veux que le texte commence sur ton scan */
+  left: 80px;
+  right: 40px;
+  color: #000000; /* ← noir si ton scan est clair */
+  font-size: 0.85rem;
+  line-height: 1.6;
+  pointer-events: none; /* ← le texte ne bloque pas le clic */
+}
+
+.biblio-texte p {
+  margin-bottom: 16px;
+  font-family: 'Jost', sans-serif;
+}
+
+.biblio-texte h2 {
+  font-family: 'Avara', sans-serif;
+  font-size: 1.4rem;
+  font-weight: normal;
+  margin-bottom: 16px;
+  color: #000000;
+}
+
+.biblio-texte h3 {
+  font-family: 'Avara-italic', sans-serif;
+  font-size: 0.85rem;
+  font-weight: normal;
+  margin-bottom: 8px;
+  color: #000000;
+  text-decoration: underline;
+}
+
+.biblio-feuille img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* décalages initiaux pour voir les titres */
+#biblio-1 { transform: translate(0px, 0px) rotate(0deg);   z-index: 5; }
+#biblio-2 { transform: translate(-15px, -80px) rotate(0.5deg); z-index: 4; }
+#biblio-3 { transform: translate(-30px, -160px) rotate(-0.5deg); z-index: 3; }
+#biblio-4 { transform: translate(-45px, -240px) rotate(1deg); z-index: 2; }
+#biblio-5 { transform: translate(-60px, -300px) rotate(-0.5deg); z-index: 1; }
+
+/* feuille active — devant tout */
+.biblio-feuille.active {
+  transform: translate(-20px, 20px) rotate(0deg) !important;
+  z-index: 10;
+}
+
+/* =============================================
+   PAGE CARNET
+   ============================================= */
+
+#carnet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  perspective: 1200px; /* ← active la perspective 3D */
+}
+
+#carnet-fond {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; /* ← même largeur que #carnet-pages */
+  height: auto;
+  z-index: -1; /* ← derrière toutes les feuilles */
+}
+
+#carnet-pages {
+  position: relative;
+  width: 900px;
+  height: 600px;
+  overflow:hidden;
+}
+
+.feuille {
+  contain: paint;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center; /* ← pivote depuis le bord gauche (la reliure) */
+  transition: transform 0.6s ease;
+  cursor: pointer;
+}
+
+.recto, .verso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* ← cache l'envers quand la page tourne */
+}
+
+.recto img, .verso img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  backface-visibility:hidden;
+  transform: translateZ(0);
+}
+
+.verso {
+  transform: rotateY(180deg); /* ← le verso est retourné par défaut */
+}
+
+/* quand la feuille est tournée */
+.feuille.tournee {
+  transform: rotateY(-180deg);
+}
+
+#chapitres {
+  position: fixed;
+  top: 50%;
+  right: 50px;
+  transform: translateY(-50%);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chapitre {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.chapitre:hover {
+  opacity: 1;
+}
+
+.chapitre.actif {
+  opacity: 1;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+.saut {
+  transition: none !important;
+}
+
+/*#carnet-spirale {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65px; /* ← même largeur que le fond pour qu'elle s'aligne 
+  height: auto;
+  z-index: 10; /* ← par dessus les pages qui tournent 
+  pointer-events: none; /* ← pour ne pas bloquer les clics sur les pages 
+} */
+
+/* =============================================
+   PAGE CHRONOLOGIE
+   ============================================= */
+
+#menu-chronologie {
+  position: fixed;
+  bottom : 30px ;
+  left : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#menu-chronologie a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+#chronologie {
+  display: flex;
+  overflow: visible;
+  flex-direction: column;
+  height: 100vh;
+  padding: 80px 0 0 0;
+}
+
+#chrono-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: visible;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 170px;
+}
+
+#chrono-frise {
+  position: relative;
+  width: 3000px; /* ← largeur totale de la frise */
+  height: calc(100vh - 80px);
+  overflow: visible;
+}
+
+#chrono-ligne {
+  display: none;
+}
+
+/* TRAITS */
+.chrono-trait {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateX(-50%);
+}
+
+.chrono-trait.petit { height: 60vh; }
+.chrono-trait.grand { height: 65vh; background: #ffffff; }
+
+.chrono-trait span {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+/* ÉVÉNEMENTS */
+.chrono-event {
+  position: absolute;
+  top: 0; /* ← juste au dessus de la ligne */
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.chrono-event-point {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  margin-top: -3px;
+  flex-shrink: 0;
+}
+
+.chrono-event-titre {
+  color: #ffffff;
+  font-size: 0.65rem;
+  opacity: 1;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  text-align: center;
+  position: relative;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow : visible;
+  z-index: 1;
+}
+
+/* APERÇU AU SURVOL */
+.chrono-event-apercu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 10px;
+  width: 350px;
+  margin-bottom: 8px;
+  z-index: 1000;
+}
+
+.chrono-event-apercu img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.chrono-event-apercu p {
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-family: 'jost', sans-serif;
+}
+
+.chrono-event:hover {
+  z-index: 999;
+}
+
+.chrono-event:hover .chrono-event-apercu {
+  display: block;
+}
+
+/* couleurs par thème */
+.chrono-event[data-theme="fortaleza"] .chrono-event-point { background: #ffd863; }
+.chrono-event[data-theme="cobogo"] .chrono-event-point { background: #eb6f36; }
+.chrono-event[data-theme="drainage"] .chrono-event-point { background: #5c58bc; }
+
+/* FILTRES */
+#chrono-filtres {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+  padding: none;
+  border-top: none;
+  margin-bottom: 100px;
+}
+
+.chrono-filtre {
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.3; /* ← ici à la place */
+  transition: opacity 0.2s ease;
+}
+
+.chrono-filtre.actif {
+  opacity: 1 ; /* ← actif = pleine opacité */
+ font-family: 'Avara-italic', sans-serif;
+}
+
+.chrono-filtre[data-theme="fortaleza"] { color: #ffd863; }
+.chrono-filtre[data-theme="cobogo"] { color: #eb6f36; }
+.chrono-filtre[data-theme="drainage"] { color: #5c58bc; }
+
+/* =============================================
+   PAGE DESSIN
+   ============================================= */
+
+  #menu-dessins {
+  position: fixed;
+  bottom : 30px ;
+  left : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#menu-dessins a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+#dessins {
+  display: flex;
+  height: 100vh;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* PILE GAUCHE */
+#dessins-pile {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+}
+
+#dessins-groupe {
+  position: relative;
+  width: 400px;
+  height: 600px;
+}
+
+.dessin-feuille {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.6));
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.dessin-feuille img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* feuilles en dessous — effet pile */
+#dessin-actif    { z-index: 4; transform: rotate(0deg); }
+#dessin-dessous-1 { z-index: 3; transform: rotate(2deg); }
+#dessin-dessous-2 { z-index: 2; transform: rotate(-1.5deg);}
+#dessin-dessous-3 { z-index: 1; transform: rotate(3deg);}
+
+/* GALERIE DROITE */
+#dessins-galerie {
+  width: 50%; /* ← moitié droite */
+  height: 100vh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  padding: 20px;
+  margin-top: 60px;
+  box-sizing: border-box;
+}
+
+.dessin-vignette {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  background: transparent;
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+.dessin-vignette:hover {
+  opacity: 1;
+}
+
+.dessin-vignette.active {
+  opacity: 1;
+}
+
+/* =============================================
+   PAGE TERRAIN
+   ============================================= */
+
+#terrain {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: scroll;
+}
+
+#carte-conteneur {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: inline-block; /* ← s'adapte à la taille de l'image */
+}
+
+#carte-fond {
+  width: 80%;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto; /* ← hauteur naturelle */
+  display: block;
+  margin-top: 80px;
+}
+
+/* POINTS */
+.carte-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.carte-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #000000;
+  transition: transform 0.2s ease;
+}
+
+.carte-point:hover .carte-dot {
+  transform: scale(1.5);
+}
+
+.carte-label {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #000000;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 1;
+  pointer-events: none;
+  background: transparent;
+  padding: 4px 8px;
+}
+
+.carte-apercu {
+  position: fixed;
+  right: -500px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 250px;
+  opacity: 0; /* ← invisible par défaut */
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  left: auto; /* ← annule tout left qui pourrait interférer */
+}
+
+.carte-apercu img {
+  width: 100%; /* ← suit la largeur de l'aperçu (180px) */
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
+  object-fit: contain;
+}
+
+.carte-apercu p {
+  color: #ffffff; /* ← noir */
+  font-size: 0.75rem;
+  line-height: 1.5;
+  display: block;
+  text-decoration: none; 
+  margin-top: 6px;
+}
+
+/* retire le style de lien sur le point entier */
+.carte-point {
+  text-decoration: none;
+  color: inherit;
+}
+
+.carte-point:hover .carte-apercu {
+  opacity: 1;
+}
+
+
+/* =============================================
+   TERRAIN COBOGO
+   ============================================= */
+
+#edition {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  perspective: 2000px; /* ← active la perspective 3D */
+}
+
+#edition-pages {
+  position: relative;
+  width: 870px;
+  height: 600px;
+}
+
+.feuill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center; /* ← pivote depuis le bord gauche (la reliure) */
+  transition: transform 1s ease;
+  cursor: pointer;
+}
+
+.recto, .verso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* ← cache l'envers quand la page tourne */
+}
+
+.recto img, .verso img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.verso {
+  transform: rotateY(180deg); /* ← le verso est retourné par défaut */
+}
+
+/* quand la feuille est tournée */
+.feuill.tournee {
+  transform: rotateY(-180deg);
+}
+
+
+/* =============================================
+   PAGE EXPERIENCES
+   ============================================= */
+
+   #menu-experiences {
+  position: fixed;
+  bottom : 30px ;
+  left : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#menu-experiences a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+#experience {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#experience-menu {
+  position: fixed;
+  top: 50%;
+  left: 50px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 9998;
+}
+
+.experience-chapitre {
+  color: #ffffff;
+  font-family: 'Avara', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.experience-chapitre:hover { opacity: 1; }
+.experience-chapitre.actif { opacity: 1; }
+
+#experience-pile {
+   flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+#experience-groupe {
+  position: relative;
+  width: 500px;
+  height: 700px;
+  transform: translateX(150px);
+}
+
+.experience-feuille {
+position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ cursor: pointer;
+ filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.6));
+ transition: transform 0.4s ease;
+ margin-top: 40px;
+}
+
+#experience-img-active{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition: transform 0.8s ease, opacity 0.8s ease;
+    transform-origin: left center;
+}
+
+
+/* PHOTOS DROITE */
+#experience-photos {
+  flex: 0 0 350px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.experience-photo {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.experience-photo.visible {
+  opacity: 1;
+}
+
+
+/* =============================================
+   PHOTOS
+   ============================================= */
+
+#menu-photo{
+  position: fixed;
+  bottom : 30px ;
+  left : 50px ; 
+  font-size: 0.9rem;
+  font-family: 'Avara-italic', sans-serif;
+}
+
+#menu-photo a {
+  color: #ffffff;
+  opacity: 1;
+}
+
+#photoG {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photoG-item {
+  display: none;
+  max-width: 80vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  object-fit: contain;
+}
+
+.photoG-item.active {
+  display: block;
+}
+
+/* =============================================
+   RESPONSIVE — MOBILE
+   ============================================= */
+
+@media (max-width: 600px) {
+  .galerie {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+ 
+  .galerie img {
+    height: 220px;
+  }
+}

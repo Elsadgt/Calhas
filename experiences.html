@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiences</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <nav id="menu-bas-droite">
+    <a href="bibliographie.html">Bibliographie</a>
+  </nav>
+
+  <nav id="menu-calhas">
+    <a href="index.html">Calhas</a>
+  </nav>
+
+  <div></div> <h1 id="menu-experiences">Expériences</h1>
+
+   <!-- logo en haut à gauche -->
+  <div id="logo" onclick="ouvrirRayon()">
+    <img src="Photos/rayons.png">
+  </div>
+
+  <div id="vue-rayon">
+    <span id="rayon-fermer" onclick="fermerRayon()">✕</span>
+    <svg id="rayon-svg" viewBox="0 0 1000 800">
+      <!-- centre -->
+      <text x="500" y="405" text-anchor="middle" fill="white" font-size="25">
+          <tspan x="500" dy="0">Calhas</tspan>
+          <tspan x="500" dy="30">l'espace de travail</tspan>
+      </text>
+
+      <!-- lignes et pages -->
+      <path d="M 500 350 C 500 250, 350 250, 350 250" stroke="white" stroke-width="1" opacity="0.7" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+      <a href="carnet.html"><text x="250" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Carnet de Recherche</text></a>
+
+      <path d="M 370 400 C 300 400, 250 400, 150 440" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 150 250 C 100 300, 50 350, 100 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="dessins.html"><text x="100" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Dessins</text></a>
+
+      <path d="M 500 350 C 500 250, 500 250, 500 170" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="bibliographie.html"><text x="500" y="150" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Bibliographie</text></a>
+
+      <path d="M 500 350 C 500 250, 550 250, 550 250" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 650 220 C 640 150, 620 150, 580 150" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="chronologie.html"><text x="650" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Frise chronologique</text></a>
+
+      <path d="M 550 380 C 600 350, 650 350, 700 380" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain.html"><text x="750" y="400" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Terrain</text></a>
+
+      <path d="M 750 420 C 800 450, 800 500, 800 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="experiences.html"><text x="800" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Expériences</text></a>
+
+      <path d="M 625 450 C 650 460, 700 530, 700 620" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="photo.html"><text x="700" y="650" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Gouttières</text></a>
+
+      <path d="M 500 450 C 500 500, 500 500, 500 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="architecture.html"><text x="500" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Architecture du projet</text></a>
+
+      <path d="M 750 380 C 750 350, 800 300, 870 320" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-fabrique.html"><text x="950" y="350" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La Fabrique</tspan>
+        <tspan x="900" dy="25">de Cobogós</tspan>
+        </text></a>
+
+      <path d="M 800 400 C 800 400, 850 400, 900 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-jardim.html"><text x="950" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La communauté</tspan>
+        <tspan x="900" dy="25">São Francisco</tspan>
+      </text></a>
+   
+    </svg>
+  </div>
+
+
+  <div id="experience">
+
+  <div id="experience-menu">
+    <span class="experience-chapitre actif" onclick="afficherChapitree('chapitree1')">Relations hydriques</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree2')">Premières expériences</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree3')">1 : La densité</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree4')">2 : La porosité</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree5')">3 : La température</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree6')">Hypothèses</span>
+    <span class="experience-chapitre" onclick="afficherChapitree('chapitree7')">Impact de la forme <br>sur les résultats : <br>Le calculateur de <br>contenance d'eau</span>
+  </div>
+
+  <div id="experience-pile">
+    <div id="experience-groupe">        
+        <div class="experience-feuille" id="experience-actif">
+        <img id="experience-img-active" src="">
+    </div>
+    </div>
+    </div>
+
+  <!-- photos à droite (1/4) -->
+  <div id="experience-photos">
+    <!-- rempli par JS au clic -->
+  </div>
+
+</div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

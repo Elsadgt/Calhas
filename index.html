@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calhas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<div id="message-deplacement">
+  Glisser pour déplacer
+</div>
+
+<div id="message-rayons">
+  Vue Rayons
+</div>
+
+<body>
+
+ <!-- logo en haut à gauche -->
+  <div id="logo" onclick="ouvrirRayon()">
+    <img src="Photos/rayons.png">
+  </div>
+
+  <div id="vue-rayon">
+    <span id="rayon-fermer" onclick="fermerRayon()">✕</span>
+    <svg id="rayon-svg" viewBox="0 0 1000 800">
+      <!-- centre -->
+      <text x="500" y="405" text-anchor="middle" fill="white" font-size="25">
+          <tspan x="500" dy="0">Calhas</tspan>
+          <tspan x="500" dy="30">l'espace de travail</tspan>
+      </text>
+
+      <!-- lignes et pages -->
+      <path d="M 500 350 C 500 250, 350 250, 350 250" stroke="white" stroke-width="1" opacity="0.7" fill="none"/>
+    <!--M 50 300 -> départ ; C 150 300, -> contrôle 1 ; 100 200 -> contrôle 2 ; 200 200 -> arrivée -->
+      <a href="carnet.html"><text x="250" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Carnet de Recherche</text></a>
+
+      <path d="M 370 400 C 300 400, 250 400, 150 440" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 150 250 C 100 300, 50 350, 100 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="dessins.html"><text x="100" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Dessins</text></a>
+
+      <path d="M 500 350 C 500 250, 500 250, 500 170" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="bibliographie.html"><text x="500" y="150" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Bibliographie</text></a>
+
+      <path d="M 500 350 C 500 250, 550 250, 550 250" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <path d="M 650 220 C 640 150, 620 150, 580 150" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="chronologie.html"><text x="650" y="250" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Frise chronologique</text></a>
+
+      <path d="M 550 380 C 600 350, 650 350, 700 380" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain.html"><text x="750" y="400" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Terrain</text></a>
+
+      <path d="M 750 420 C 800 450, 800 500, 800 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="experience.html"><text x="800" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Expériences</text></a>
+
+      <path d="M 625 450 C 650 460, 700 530, 700 620" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="photo.html"><text x="700" y="650" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Gouttières</text></a>
+
+      <path d="M 500 450 C 500 500, 500 500, 500 520" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="architecture.html"><text x="500" y="550" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">Architecture du projet</text></a>
+
+      <path d="M 750 380 C 750 350, 800 300, 870 320" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-fabrique.html"><text x="950" y="350" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La Fabrique</tspan>
+        <tspan x="900" dy="25">de Cobogós</tspan>
+        </text></a>
+
+      <path d="M 800 400 C 800 400, 850 400, 900 420" stroke="white" stroke-width="1" opacity="0.7"fill="none"/>
+      <a href="terrain-jardim.html"><text x="950" y="450" text-anchor="middle" fill="white" font-size="16" class="rayon-lien">
+        <tspan x="900" dy="0">La communauté</tspan>
+        <tspan x="900" dy="25">São Francisco</tspan>
+      </text></a>
+   
+    </svg>
+  </div>
+
+
+ <!-- Page d'arrivée — en premier ! -->
+  <div id="intro">
+
+    <!-- ← le fond séparé -->
+   <div id="intro-fond"></div>
+   <!-- Titre -->
+   <h1 id="intro-titre">Calhas</h1>
+</div>
+
+  <div id="scene">
+    <a href="carnet.html"> <img id="img-carnet-recherche" src="Photos/index/Carnet-recherche.png" draggable="false"></a>
+    <a href="photo.html"> <img id="img-photo" src="Photos/index/photos.jpg" draggable="false"></a>
+    <a href="chronologie.html"> <img id="img-chrono" src="Photos/index/chrono.jpg" draggable="false"></a>
+    <a href="terrain.html"> <img id="img-terrain" src="Photos/index/terrain.png" draggable="false"></a>
+    <a href="terrain-jardim.html"> <img id="img-terrain-BJ" src="Photos/index/édition-BJ-_01.jpg" draggable="false"></a>
+    <a href="terrain-fabrique.html"> <img id="img-terrain-fabrique" src="Photos/index/édition-cobogo-p_01.jpg" draggable="false"></a>
+    <a href="dessins.html"> <img id="img-dessin" src="Photos/index/dessin.png" draggable="false"></a>
+    <a href="experiences.html"> <img id="img-expes" src="Photos/index/expes.jpg" draggable="false"></a>
+
+</div>
+
+  <nav id="menu-bas-gauche">
+  <a href="architecture.html">Architecture du projet</a>
+</nav>
+    
+<nav id="menu-bas-droite">
+  <a href="bibliographie.html">Bibliographie</a>
+</nav>
+
+ <nav id="menu-calhas">
+    <a href="index.html">Calhas</a>
+  </nav>
+  
+    <script src="script.js"></script>
+</body>
+</html>
